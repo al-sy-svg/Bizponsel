@@ -1,0 +1,754 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Acuan visual F1 (doc19 §5): navy #072b50 + aksen #60a5fa + latar #f0f4f9 */
+    --color-navy: #072b50;
+    --color-navy-soft: #0d3b6e;
+    --color-accent: #60a5fa;
+    --color-accent-strong: #3b82f6;
+    --color-surface: #f0f4f9;
+    --color-ink: #374151;
+}
+
+/* CSS kustom footer — persis dari bundle asli bizponsel.com (audit F2.5b) */
+.footer-heading {
+    color: #fff;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    position: relative;
+}
+
+.footer-heading::after {
+    content: "";
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 2px;
+    width: 28px;
+    height: 2px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.footer-link {
+    color: #b0bec5;
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 1px;
+    font-size: 13px;
+    transition: color .2s;
+    display: inline-flex;
+    position: relative;
+}
+
+.footer-link::after {
+    content: "";
+    background: #60a5fa;
+    width: 0;
+    height: 1px;
+    transition: width .25s;
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+}
+
+.footer-link:hover {
+    color: #fff;
+}
+
+.footer-link:hover::after {
+    width: calc(100% - 16px);
+}
+
+.footer-link-arrow {
+    color: #3b82f6;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.footer-social {
+    color: #fff;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    text-decoration: none;
+    transition: all .25s;
+    display: flex;
+    box-shadow: 0 4px 10px #0000004d;
+}
+
+.footer-social:hover {
+    filter: brightness(1.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #0006;
+}
+
+/* CSS kustom home — persis bundle asli bizponsel.com (audit F2.5b) */
+:root {
+    --primary: #072b50;
+    --primary-light: #3b82f6;
+    --primary-soft: #60a5fa;
+    --text-dark: #1a1a1a;
+    --gray: #e5e7eb;
+}
+
+.section-title {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.ph-countdown-box {
+    color: var(--text-dark);
+    background: #facc15;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+}
+
+@keyframes npBounce {
+    0%, 100% {
+        transform: translate(0);
+    }
+    50% {
+        transform: translate(5px);
+    }
+}
+
+.np-bounce {
+    animation: 1.2s ease-in-out infinite npBounce;
+    display: inline-block;
+}
+
+@keyframes gradientBorder {
+    0% {
+        background-position: 0%;
+    }
+    50% {
+        background-position: 100%;
+    }
+    100% {
+        background-position: 0%;
+    }
+}
+
+.pc-gradient-hover:hover {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary), var(--primary-soft));
+    background-size: 300% 300%;
+    animation: 2s infinite gradientBorder;
+    transform: translateY(-4px);
+}
+
+.h-dot {
+    cursor: pointer;
+    border: none;
+    border-radius: 99px;
+    padding: 0;
+    transition: all .35s;
+}
+
+.h-dot.on {
+    background: #60a5fa;
+    width: 24px;
+    height: 7px;
+}
+
+.h-dot.off {
+    background: #ffffff59;
+    width: 7px;
+    height: 7px;
+}
+
+.h-dot.off:hover {
+    background: #ffffff99;
+}
+
+.h-cta {
+    color: var(--primary);
+    background: #fff;
+    border: 2px solid #fff;
+    border-radius: 50px;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 26px;
+    font-weight: 700;
+    transition: all .2s;
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.h-cta:hover {
+    color: #fff;
+    background: 0 0;
+    transform: translateY(-2px);
+}
+
+/* Slide hero: fadeUp saat ganti slide (persis bundle asli) */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.h-fade {
+    animation: .6s both fadeUp;
+}
+
+.h-tag, .h-h1, .h-desc, .h-btn {
+    animation: none;
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* CSS kustom halaman Promo — persis bundle asli (audit F2.5b §3.5) */
+@keyframes ticker {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.promo-ticker-inner {
+    display: flex;
+    width: max-content;
+    animation: ticker 32s linear infinite;
+}
+
+.promo-ticker-inner:hover {
+    animation-play-state: paused;
+}
+
+.promo-card {
+    transition: transform .25s cubic-bezier(.34, 1.3, .64, 1), box-shadow .25s ease;
+}
+
+.promo-card:hover {
+    transform: translateY(-5px);
+}
+
+.promo-img {
+    transition: transform .5s cubic-bezier(.25, .46, .45, .94);
+}
+
+.promo-card:hover .promo-img {
+    transform: scale(1.06);
+}
+
+.tab-active {
+    background: #072B50 !important;
+    color: #fff !important;
+    border-color: #072B50 !important;
+}
+
+.tab-btn {
+    transition: all .15s ease;
+}
+
+.tab-btn:hover:not(.tab-active) {
+    border-color: #a8b8cc !important;
+    color: #072B50 !important;
+}
+
+/* Hover micro-interaction detail-page — disalin verbatim dari blok CSS
+   "detail-page" bundle 05okt (doc27 §6.2; approve user 12 Okt). Arahan user:
+   seamless/nyaman tidak berlebihan — seluruh nilai asli ternyata sudah halus
+   (skala 6%/7%, tint #f0f4f9, lift 1–2px, shadow lembut) → dipertahankan
+   apa adanya. Rule paksa-Inter subtree detail (doc27 §6.2 baris 1) & keyframe
+   fadeUp TIDAK disalin — redundan dgn theme Tailwind v4 / tak dipakai elemen
+   detail kita; scaleIn sudah dlm blok zoom di atas. */
+.thumb-item { transition: border-color .15s, transform .15s, box-shadow .15s; }
+.thumb-item:hover { transform:scale(1.06); }
+.spec-row { transition: background .13s; }
+.spec-row:hover { background:#f0f4f9 !important; }
+.arrow-btn { transition: background .15s, color .15s, transform .15s; }
+.arrow-btn:hover { background:#072B50 !important; color:#fff !important; transform:scale(1.07); }
+.wa-btn { transition: background .15s, transform .15s, box-shadow .15s; }
+.wa-btn:hover { background:#1ab954 !important; transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,.32); }
+.badge-g { transition: box-shadow .18s, transform .18s; }
+.badge-g:hover { box-shadow:0 4px 16px rgba(7,43,80,.1); transform:translateY(-1px); }
+
+/* CSS kustom halaman Contact — persis bundle asli (audit F2.5b §3.6) */
+.bcard {
+    transition: transform .3s cubic-bezier(.34, 1.3, .64, 1), box-shadow .3s ease;
+}
+
+.bcard:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 28px 60px rgba(7, 43, 80, .14) !important;
+}
+
+.bcard-chevron {
+    transition: background .2s, border-color .2s;
+}
+
+.bcard:hover .bcard-chevron {
+    background: #072B50 !important;
+    border-color: #072B50 !important;
+}
+
+.bcard:hover .bcard-chevron span {
+    color: #fff !important;
+}
+
+.bcard-name {
+    transition: color .2s;
+}
+
+.bcard:hover .bcard-name {
+    color: #0a3460 !important;
+}
+
+/* ===== Zoom overlay — replikasi 1:1 bundle 05okt (doc27 §2, verbatim) ===== */
+.img-zoom-wrap { position:relative; overflow:hidden; cursor:crosshair; }
+.zoom-lens {
+    position:absolute; pointer-events:none; z-index:10;
+    border:2px solid rgba(7,43,80,0.55);
+    border-radius:8px;
+    background:rgba(7,43,80,0.07);
+    box-shadow:0 0 0 9999px rgba(255,255,255,0.0);
+    display:none;
+}
+.zoom-active .zoom-lens { display:block; }
+/* Zoomed view renders INSIDE the same box via CSS scale+translate */
+.zoom-preview {
+    position:absolute; inset:0; z-index:9;
+    pointer-events:none; overflow:hidden; border-radius:inherit;
+    display:none; background:#fff;
+}
+.zoom-active .zoom-preview { display:block; }
+.zoom-preview img { position:absolute; max-width:none !important; transform-origin:top left; }
+/* Pill hint */
+.zoom-hint { transition:opacity .2s; }
+.zoom-active .zoom-hint { opacity:0 !important; }
+/* Keyframe gambar galeri detail (bundle asli, dipakai img utama show) */
+@keyframes scaleIn { from{opacity:0;transform:scale(.97)} to{opacity:1;transform:scale(1)} }
+
+/* =====================================================================
+   A11Y & MICRO-INTERACTION GLOBAL (audit UI/UX Nov 2026)
+   ===================================================================== */
+
+/* doc50 arahan 1 — semua kontrol yang bisa diklik menampilkan cursor pointer.
+   Sebelumnya sebagian tombol mengandalkan default browser (arrow) sehingga
+   terasa "tidak bisa diklik". Disabled tetap not-allowed. */
+a[href],
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary,
+label[for],
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="reset"]:not(:disabled) {
+    cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+/* =====================================================================
+   doc50 arahan 2 — menu profil pengguna di navbar (avatar + dropdown)
+   Memakai <details>/<summary>: tetap berfungsi tanpa JS; JS hanya
+   menutup otomatis saat klik di luar / Escape / membuka menu lain.
+   ===================================================================== */
+.nav-user {
+    position: relative;
+}
+
+.nav-user > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 5px 10px 5px 5px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: #374151;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.nav-user > summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-user > summary:hover,
+.nav-user[open] > summary {
+    background: rgba(7, 43, 80, .06);
+    border-color: rgba(7, 43, 80, .14);
+}
+
+.nav-user-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0e3d6e 0%, #072b50 100%);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18);
+}
+
+.nav-user-avatar--lg {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+}
+
+.nav-user-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    max-width: 132px;
+    min-width: 0;
+}
+
+.nav-user-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #072b50;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-user-role {
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.nav-user-chevron {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #64748b;
+    transition: transform .18s ease;
+}
+
+.nav-user[open] .nav-user-chevron {
+    transform: rotate(180deg);
+}
+
+.nav-user-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    z-index: 210;
+    width: 276px;
+    padding: 10px;
+    border: 1px solid #e5ebf3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(7, 43, 80, .18);
+}
+
+.nav-user-menu::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 24px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-top: 1px solid #e5ebf3;
+    border-left: 1px solid #e5ebf3;
+    transform: rotate(45deg);
+}
+
+.nav-user-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.nav-user-head-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.nav-user-head-mail {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.nav-user-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-user-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+    text-decoration: none;
+}
+
+.nav-user-links a:hover {
+    background: #f1f5f9;
+    color: #072b50;
+}
+
+.nav-user-links svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: #64748b;
+}
+
+.nav-user-links a:hover svg {
+    color: #072b50;
+}
+
+.nav-user-logout {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #eef2f7;
+}
+
+.nav-user-logout button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #b91c1c;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-user-logout button:hover {
+    background: #fef2f2;
+}
+
+.nav-user-logout svg {
+    width: 16px;
+    height: 16px;
+    color: #b91c1c;
+}
+
+/* Versi mobile: accordion di dalam menu mobile. */
+.nav-user-mobile {
+    border-top: 1px solid #eef2f7;
+}
+
+.nav-user-mobile > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    cursor: pointer;
+}
+
+.nav-user-mobile > summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-user-mobile .nav-user-meta {
+    flex: 1;
+    max-width: none;
+}
+
+.nav-user-mobile .nav-user-chevron {
+    margin-left: auto;
+}
+
+.nav-user-mobile[open] .nav-user-chevron {
+    transform: rotate(180deg);
+}
+
+.nav-user-mobile-menu {
+    padding: 0 16px 14px;
+}
+
+.nav-user-mobile-menu .nav-user-links a {
+    min-height: 44px;
+}
+
+.nav-user-mobile-menu .nav-user-logout {
+    margin: 6px 10px 0;
+    padding-top: 10px;
+}
+
+/* Skip link: tersembunyi sampai fokus keyboard (WCAG 2.4.1). */
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -64px;
+    z-index: 200;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #072b50;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(7, 43, 80, .28);
+    transition: top .18s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 12px;
+}
+
+/* Fokus keyboard selalu terlihat & kontras — jangan dihapus dgn outline:none.
+   doc49: ring fokus memakai navy palet (bukan merah) agar konsisten dgn
+   input/komponen; merah tetap khusus untuk pesan error. */
+:focus-visible {
+    outline: 3px solid #072b50;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Di permukaan gelap (hero/footer navy), ring navy kurang kontras. */
+.au-left :focus-visible,
+footer :focus-visible {
+    outline-color: #93c5fd;
+}
+
+/* Teks aksen hero: gradient + clip (deklarasi lama `background: ... text`
+   tidak valid sehingga kata aksen berisiko transparan). Fallback color
+   tetap terbaca bila background-clip:text tidak didukung. */
+.h-accent {
+    color: #a78bfa;
+    background-image: linear-gradient(90deg, #60a5fa 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .h-accent {
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Kartu produk: stretched link overlay supaya seluruh kartu tetap dapat
+   diklik tanpa menyarangkan <button> wishlist di dalam <a>. */
+.pc-stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 1rem;
+}
+
+/* Fokus keyboard untuk stretched link: sorot seluruh kartu. */
+.pc-stretch:focus-visible {
+    outline: none;
+}
+.pc-stretch:focus-visible::after {
+    outline: 3px solid #072b50;
+    outline-offset: 2px;
+}
+
+/* Target sentuh dot hero minimal 44px tanpa memperbesar titik visualnya. */
+.h-dot-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Petunjuk zoom hanya relevan untuk perangkat berpointer (bukan sentuh). */
+@media (hover: none), (pointer: coarse) {
+    .zoom-hint { display: none; }
+}
+
+/* Hormati preferensi pengguna yang mengurangi animasi (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .promo-ticker-inner {
+        animation: none !important;
+    }
+    .h-fade,
+    .np-bounce {
+        animation: none !important;
+    }
+    .promo-ticker-inner:hover,
+    .pc-gradient-hover:hover,
+    .bcard:hover,
+    .promo-card:hover,
+    .promo-card:hover .promo-img,
+    .bcard:hover .bcard-chevron,
+    .footer-social:hover {
+        transform: none !important;
+    }
+}

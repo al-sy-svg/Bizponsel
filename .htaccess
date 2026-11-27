@@ -1,0 +1,104 @@
+# ===== Hardening & optimasi HTTP (approve fase 4-6, 7 Okt 2026) =====
+# Semua blok dibungkus <IfModule> — aman bila modul tak tersedia (hosting lain).
+# Detail verifikasi curl: doc23 §9. Regression test: HtaccessHardeningTest.
+
+# 1) Kompresi gzip — mod_deflate (filter DEFLATE) + mod_filter (directif
+#    AddOutputFilterByType — direktif ini milik mod_filter di Apache 2.4!).
+#    Lokal keduanya diaktifkan manual di httpd.conf (backup httpd.conf.pre-deflate);
+#    produksi biasanya sudah. woff2/jpg/png sengaja TIDAK ikut (sudah terkompresi).
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+    </IfModule>
+</IfModule>
+
+# 2) Cache-Control — file hashed di /build/*: immutable 1 tahun; aset lain: 7 hari.
+#    Scoping ganda: <FilesMatch> (hanya file fisik — halaman dinamis Laravel tak
+#    kena) + env IS_HASHED (hanya path /build/ atau /<subdir>/build/ — lokal
+#    berjalan di subdirectory). HTML dinamis tetap no-cache, private (Laravel).
+#    Temuan produksi 12 Okt: pemrosesan Header set SEKUENSIAL / last-wins
+#    (pola docs LiteSpeed: unset→set) → baris immutable HARUS setelah baris
+#    default 7 hari, kalau tidak ditimpa. Fallback <If> URI murni di bawah
+#    menutup kasus env tak terdeteksi sama sekali (tanpa dependensi env).
+# 2b) Matikan mod_expires di direktori ini (temuan Matriks B produksi 12 Okt:
+#     css/js/font membawa header Expires +7 hari yang TIDAK pernah di-set .htaccess
+#     kita → lapisan expires panel/server ikut menyetel Cache-Control dan bisa
+#     menimpa kondisi env=IS_HASHED. Perdir .htaccess menang atas konfigurasi
+#     vhost; <IfModule> → no-op bila modul tak ada. Sesudah ini Cache-Control
+#     aset HANYA datang dari blok FilesMatch di bawah.
+<IfModule mod_expires.c>
+    ExpiresActive Off
+</IfModule>
+
+<IfModule mod_headers.c>
+    <IfModule mod_setenvif.c>
+        SetEnvIf Request_URI "^/([^/]+/)?build/" IS_HASHED
+    </IfModule>
+    <FilesMatch "\.(?:css|js|mjs|map|jpg|jpeg|png|gif|webp|svg|ico|woff2?)$">
+        # Default 7 hari — DIDAHULUKAN.
+        Header set Cache-Control "public, max-age=604800"
+        # Build hashed: override immutable — DILETAKKAN SETELAH default (last-wins).
+        Header set Cache-Control "public, max-age=31536000, immutable" env=IS_HASHED
+    </FilesMatch>
+
+    # Fallback URI-murni utk /build/* tanpa env: <If> = expression container
+    # (mod_authz_core); <IfModule> → skip/aman bila tak didukung (tanpa 500).
+    # Diletakkan paling akhir → menang atas kedua baris di atas (last-wins).
+    <IfModule mod_authz_core.c>
+        <If "%{REQUEST_URI} =~ m#(?:^|/)build/#">
+            <FilesMatch "\.(?:css|js|mjs|map|jpg|jpeg|png|gif|webp|svg|ico|woff2?)$">
+                Header set Cache-Control "public, max-age=31536000, immutable"
+            </FilesMatch>
+        </If>
+    </IfModule>
+
+    # 3) Security headers
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Hsts hanya atas https (expr) — http lokal tak kena; tanpa opsi
+    # "subdomains" dulu sampai semua subdomain terverifikasi https.
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+
+    # Penanda revisi .htaccess — bukti remote file mana yang hidup di produksi
+    # (satu HEAD request; uji regression: test_expires_off_and_revision_marker).
+    Header set X-Bizponsel-Htaccess "seq-lastwins-12okt"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # IS_HASHED via E-flag (pelengkap SetEnvIf). Diagnosis 12 Okt: env boleh
+    # jalan, tapi pemrosesan Header sekuensial/last-wins di LiteSpeed bisa
+    # menimpanya — karenanya baris immutable kini SETELAH baris default dan
+    # ada fallback <If> URI murni. E-flag tetap dipertahankan (portabel).
+    RewriteRule ^build/ - [E=IS_HASHED:1]
+
+    # Blok isi internal dari publik (golden rules: secret tak bocor) —
+    # jalur relatif terhadap root ini. dist.zip = artefak build SPA lama yang
+    # bisa diunduh publik (temuan review 8 Okt, doc24 §11 #8) ikut diblokir.
+    RewriteRule ^(\.git|catalog-be|releases|dist\.zip)(/|$) - [F,L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller (file/folder nyata dilayani apa adanya)...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+

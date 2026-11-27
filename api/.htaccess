@@ -1,0 +1,13 @@
+# ===== Legacy SPA front controller — RETIRED (Fase D1, 8 Okt 2026) =====
+# File ini dulu melayani SPA lama lewat api/index.php. Efeknya: SCRIPT_NAME
+# jadi /api/index.php → base path Laravel = /api → seluruh route catch-all
+# /api/* (dalam routes/api.php) tak match → 404, dan surface 18 controller
+# lama sempat tak terkendali. Kini SEMUA request di bawah /api/ dialihkan ke
+# front controller ROOT (index.php di folder induk) — Laravel menjawab 301
+# ke beranda (Q5, doc24 §9 / doc25 §1 gap #1). Penghapusan fisik folder ini
+# = Fase G / F2.9 (approve TERPISAH).
+# Relative ../index.php portable: lokal subpath /bizponsel maupun produksi
+# root domain. Rule tanpa syarat: file fisik lama (api/build/* dsb.) ikut
+# pensiun — tak ada yang mereferensinya (doc05: view/JS nol panggilan /api).
+RewriteEngine On
+RewriteRule ^ ../index.php [L]

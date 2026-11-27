@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+# /api/ = shim lama yang menyajikan halaman sama (duplikat konten, temuan review 8 Okt 2026)
+Disallow: /api/
+# Bekas bundle SPA tidak perlu diindeks. /build/ SENGAJA TIDAK diblokir:
+# robots yang memblokir CSS/JS membuat crawler gagal merender halaman.
+Disallow: /index-legacy.html
+Disallow: /catalog-be/
+
+Sitemap: https://bizponsel.com/sitemap.xml

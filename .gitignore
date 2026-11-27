@@ -1,0 +1,14 @@
+# Data & artefak sensitif — jangan masuk repo (golden rules: secret/dump tak ke git)
+# (tanpa slash = match di semua direktori — file nyata ada di catalog-be/bizponsel_catalog_db)
+bizponsel_catalog_db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Artefak build & rilis (regenerable via npm run build / zip manual dari disk)
+build/
+releases/
+
+# Catatan: catalog-be/vendor, catalog-be/.env (+ .env.*), node_modules, log, cache,
+# api/storage/* (upload data 47 file) sudah dicover .gitignore bawaan per-folder.
